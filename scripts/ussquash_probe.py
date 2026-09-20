@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Iterable, Optional
 
 import requests
 
@@ -21,10 +21,10 @@ BASE = "https://api.ussquash.com/resources"
 class ProbeResult:
     url: str
     ok: bool
-    status: int | None
-    content_type: str | None
+    status: Optional[int]
+    content_type: Optional[str]
     sample: str
-    error: str | None
+    error: Optional[str]
 
 
 def hit(url: str, timeout: int = 15) -> ProbeResult:
